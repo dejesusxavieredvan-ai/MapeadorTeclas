@@ -35,6 +35,11 @@ object Motor {
     @Volatile
     var mapeamentos: List<Mapeamento> = emptyList()
 
+    /** Pausado: o mapeamento fica desligado, mas o serviço e a bolinha continuam ativos. */
+    @Volatile
+    var pausado = false
+        private set
+
     /** Se não for nulo, o próximo botão pressionado vai para esta função (captura). */
     @Volatile
     var capturar: ((String) -> Unit)? = null
@@ -62,6 +67,19 @@ object Motor {
 
     fun parar() {
         exec.submit(Runnable { pararNoExecutor() }).get()
+    }
+
+    fun definirPausa(p: Boolean) {
+        pausado = p
+        exec.execute {
+            if (p) {
+                toques.keys.toList().forEach { soltar(it) }
+                joystick.clear()
+                miraAtiva = false
+                miraDx = 0f
+                miraDy = 0f
+            }
+        }
     }
 
     private fun iniciarNoExecutor(ctx: Context): Boolean {
@@ -94,6 +112,7 @@ object Motor {
 
     private fun pararNoExecutor() {
         ativo = false
+        pausado = false
         descarga?.cancel(false)
         descarga = null
         val s = sessao ?: return
@@ -301,6 +320,7 @@ object Motor {
         val m = reEvento.find(linha) ?: return
         val (dev, tipo, codigo, valor) = m.destructured
         if (dev == disp) return // ignora o próprio touchscreen
+        if (pausado && capturar == null) return
 
         if (tipo == "EV_REL") {
             if (codigo == "REL_X" || codigo == "REL_Y") {

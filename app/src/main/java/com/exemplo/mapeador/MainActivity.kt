@@ -146,6 +146,7 @@ class MainActivity : Activity() {
         } else {
             startService(i)
         }
+        if (!Motor.ativo) toast("Iniciando. A bolinha aparece sobre a tela.")
         txtStatus.postDelayed({ atualizarStatus() }, 1500)
     }
 
