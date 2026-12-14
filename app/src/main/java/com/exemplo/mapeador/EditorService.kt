@@ -88,10 +88,11 @@ class EditorService : Service() {
             orientation = LinearLayout.HORIZONTAL
             setBackgroundColor(0xCC000000.toInt())
             setPadding(dp(4), dp(4), dp(4), dp(4))
-            addView(botao("+ Novo") { novoPonto() })
+            addView(botao("Adicionar") { novoPonto() })
             addView(btnTipo)
             addView(botao("Excluir") { excluirSelecionado() })
-            addView(botao("Fechar") { stopSelf() })
+            addView(botao("Salvar") { mostrarStatus("Salvo automaticamente") })
+            addView(botao("Sair") { stopSelf() })
         }
         val painel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

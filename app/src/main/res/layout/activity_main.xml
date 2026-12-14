@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="#FF0B0F1A"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FF0A0E17">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,128 +11,229 @@
         android:padding="16dp">
 
         <TextView
-            android:id="@+id/txtStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="12dp"
-            android:textSize="15sp" />
-
-        <Button
-            android:id="@+id/btnShizuku"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="1. Permitir Shizuku" />
-
-        <Button
-            android:id="@+id/btnOverlay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="2. Permitir sobreposição (editor visual)" />
-
-        <Button
-            android:id="@+id/btnIniciar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="3. Iniciar mapeador" />
+            android:text="MAPEADOR"
+            android:textColor="#FF00E5FF"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="16dp"
-            android:paddingBottom="4dp"
-            android:text="Perfil"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spPerfil"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:paddingBottom="14dp"
+            android:text="Teclado e mouse no celular"
+            android:textColor="#FF8A94A6"
+            android:textSize="13sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:background="@drawable/card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFE5E7EB"
+                android:textSize="15sp" />
 
             <Button
-                android:id="@+id/btnNovoPerfil"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Novo perfil" />
-
-            <Button
-                android:id="@+id/btnExcluirPerfil"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Excluir perfil" />
+                android:id="@+id/btnIniciar"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_primary"
+                android:text="INICIAR MAPEADOR"
+                android:textColor="#FF0A0E17"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btnEditor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Abrir editor visual" />
-
-        <TextView
-            android:id="@+id/txtSens"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="12dp"
-            android:text="Sensibilidade da mira: 100%" />
-
-        <SeekBar
-            android:id="@+id/sbSens"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="275" />
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="16dp"
-            android:paddingBottom="4dp"
-            android:text="Adicionar tecla ou botão"
+            android:paddingTop="18dp"
+            android:paddingBottom="6dp"
+            android:text="PERMISSÕES"
+            android:textColor="#FF8A94A6"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnCapturar"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Capturar tecla ou botão" />
+            android:background="@drawable/card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <Button
+                android:id="@+id/btnShizuku"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_neon"
+                android:text="1. Permitir Shizuku"
+                android:textColor="#FF00E5FF" />
+
+            <Button
+                android:id="@+id/btnOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_neon"
+                android:text="2. Permitir sobreposição"
+                android:textColor="#FF00E5FF" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/txtCaptura"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp"
-            android:text="Nenhum" />
-
-        <Spinner
-            android:id="@+id/spTipo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:entries="@array/tipos" />
-
-        <Button
-            android:id="@+id/btnAdicionar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Adicionar ao perfil" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="16dp"
-            android:paddingBottom="4dp"
-            android:text="Mapeamentos do perfil (toque longo para remover)"
+            android:paddingTop="18dp"
+            android:paddingBottom="6dp"
+            android:text="PERFIL"
+            android:textColor="#FF8A94A6"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
-        <ListView
-            android:id="@+id/lista"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <Spinner
+                android:id="@+id/spPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="8dp">
+
+                <Button
+                    android:id="@+id/btnNovoPerfil"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_neon"
+                    android:text="Novo perfil"
+                    android:textColor="#FF00E5FF" />
+
+                <Button
+                    android:id="@+id/btnExcluirPerfil"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_neon"
+                    android:text="Excluir perfil"
+                    android:textColor="#FF00E5FF" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnEditor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_neon"
+                android:text="Abrir editor visual"
+                android:textColor="#FF00E5FF" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:paddingBottom="6dp"
+            android:text="CONFIGURAÇÃO"
+            android:textColor="#FF8A94A6"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <Button
+                android:id="@+id/btnConfig"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_neon"
+                android:text="Abrir configuração"
+                android:textColor="#FF00E5FF" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:paddingBottom="6dp"
+            android:text="TECLAS"
+            android:textColor="#FF8A94A6"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <Button
+                android:id="@+id/btnCapturar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn_neon"
+                android:text="Capturar tecla ou botão"
+                android:textColor="#FF00E5FF" />
+
+            <TextView
+                android:id="@+id/txtCaptura"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="Nenhum"
+                android:textColor="#FF8A94A6" />
+
+            <Spinner
+                android:id="@+id/spTipo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:entries="@array/tipos" />
+
+            <Button
+                android:id="@+id/btnAdicionar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_primary"
+                android:text="Adicionar ao perfil"
+                android:textColor="#FF0A0E17"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="14dp"
+                android:paddingBottom="4dp"
+                android:text="Mapeamentos (toque longo para remover)"
+                android:textColor="#FF8A94A6"
+                android:textSize="12sp" />
+
+            <ListView
+                android:id="@+id/lista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

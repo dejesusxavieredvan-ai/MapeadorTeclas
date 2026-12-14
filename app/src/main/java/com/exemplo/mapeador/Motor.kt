@@ -35,9 +35,28 @@ object Motor {
     @Volatile
     var mapeamentos: List<Mapeamento> = emptyList()
 
-    /** Multiplicador da sensibilidade da mira (ajustado pelo slider do app). */
+    /** Sensibilidade horizontal e vertical da mira (1f = 100%). */
     @Volatile
-    var sensibilidade = 1f
+    var sensX = 1f
+
+    @Volatile
+    var sensY = 1f
+
+    /** Taxa de envio da mira em Hz: 125, 250, 500, ou 1000 para sem limite. */
+    @Volatile
+    private var taxaHz = 125
+
+    /** Define a taxa de envio e reagenda o envio se o mapeador estiver ativo. */
+    fun definirTaxa(hz: Int) {
+        taxaHz = hz
+        exec.execute {
+            if (sessao == null) return@execute
+            descarga?.cancel(false)
+            descarga = exec.scheduleAtFixedRate(Runnable { descarregarMira() }, periodoMs(), periodoMs(), TimeUnit.MILLISECONDS)
+        }
+    }
+
+    private fun periodoMs(): Long = (1000L / taxaHz).coerceAtLeast(1L)
 
     /** Pausado: o mapeamento fica desligado, mas o serviço e a bolinha continuam ativos. */
     @Volatile
@@ -106,7 +125,7 @@ object Motor {
                     if (sessao === s) tratar(linha, s.dispositivo)
                 }
             }
-            descarga = exec.scheduleAtFixedRate(Runnable { descarregarMira() }, 16, 16, TimeUnit.MILLISECONDS)
+            descarga = exec.scheduleAtFixedRate(Runnable { descarregarMira() }, periodoMs(), periodoMs(), TimeUnit.MILLISECONDS)
             ativo = true
             return true
         } catch (e: Exception) {
@@ -242,9 +261,9 @@ object Motor {
     private fun moverMira(eixo: String, delta: Int) {
         if (!miraAtiva) return
         if (eixo == "REL_X") {
-            miraDx += delta * SENSIBILIDADE_MIRA * sensibilidade
+            miraDx += delta * SENSIBILIDADE_MIRA * sensX
         } else {
-            miraDy += delta * SENSIBILIDADE_MIRA * sensibilidade
+            miraDy += delta * SENSIBILIDADE_MIRA * sensY
         }
     }
 

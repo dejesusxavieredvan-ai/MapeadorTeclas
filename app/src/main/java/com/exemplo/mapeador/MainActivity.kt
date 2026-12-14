@@ -16,7 +16,6 @@ import android.widget.EditText
 import android.widget.ListView
 import android.widget.Spinner
 import android.widget.TextView
-import android.widget.SeekBar
 import android.widget.Toast
 import rikka.shizuku.Shizuku
 
@@ -34,8 +33,6 @@ class MainActivity : Activity() {
     private lateinit var lista: ListView
     private lateinit var listaAdapter: ArrayAdapter<String>
     private lateinit var perfilAdapter: ArrayAdapter<String>
-    private lateinit var txtSens: TextView
-    private lateinit var sbSens: SeekBar
 
     private val ouvintePermissao = Shizuku.OnRequestPermissionResultListener { _, _ ->
         runOnUiThread { atualizarStatus() }
@@ -83,27 +80,14 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.btnOverlay).setOnClickListener { pedirSobreposicao() }
         btnIniciar.setOnClickListener { alternarMapeador() }
+        findViewById<Button>(R.id.btnConfig).setOnClickListener {
+            startActivity(Intent(this, ConfigActivity::class.java))
+        }
         findViewById<Button>(R.id.btnNovoPerfil).setOnClickListener { novoPerfil() }
         findViewById<Button>(R.id.btnExcluirPerfil).setOnClickListener { excluirPerfil() }
         findViewById<Button>(R.id.btnEditor).setOnClickListener { abrirEditor() }
         findViewById<Button>(R.id.btnCapturar).setOnClickListener { capturar() }
         findViewById<Button>(R.id.btnAdicionar).setOnClickListener { adicionar() }
-
-        txtSens = findViewById(R.id.txtSens)
-        sbSens = findViewById(R.id.sbSens)
-        sbSens.progress = ((Armazenamento.lerSensibilidade(this) * 100).toInt() - 25).coerceIn(0, 275)
-        atualizarSensibilidade()
-        sbSens.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seek: SeekBar?, progresso: Int, doUsuario: Boolean) {
-                atualizarSensibilidade()
-            }
-
-            override fun onStartTrackingTouch(seek: SeekBar?) {}
-
-            override fun onStopTrackingTouch(seek: SeekBar?) {
-                Armazenamento.salvarSensibilidade(this@MainActivity, Motor.sensibilidade)
-            }
-        })
 
         Shizuku.addRequestPermissionResultListener(ouvintePermissao)
         if (Build.VERSION.SDK_INT >= 33) {
@@ -262,12 +246,6 @@ class MainActivity : Activity() {
         salvar()
         atualizarLista()
         if (tipo.temPosicao) toast("Adicionado. Ajuste a posição no editor visual.")
-    }
-
-    private fun atualizarSensibilidade() {
-        val valor = (sbSens.progress + 25) / 100f
-        Motor.sensibilidade = valor
-        txtSens.text = "Sensibilidade da mira: ${(valor * 100).toInt()}%"
     }
 
     private fun toast(msg: String) {

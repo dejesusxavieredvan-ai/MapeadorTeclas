@@ -12,7 +12,7 @@ class MapperService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         primeiroPlano(1, "Mapeador ativo", "Toque na bolinha sobre o jogo para abrir o menu")
         Motor.mapeamentos = Armazenamento.carregar(this).atual().toList()
-        Motor.sensibilidade = Armazenamento.lerSensibilidade(this)
+        Preferencias.aplicarAoMotor(this)
         if (!Motor.iniciar(this)) {
             stopSelf()
             return START_NOT_STICKY
