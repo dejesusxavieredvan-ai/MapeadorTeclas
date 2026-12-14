@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mapeador de Teclas</string>
+
+    <!-- A ordem precisa ser a mesma da enum Tipo -->
+    <string-array name="tipos">
+        <item>Toque</item>
+        <item>Segurar</item>
+        <item>Joystick (WASD)</item>
+        <item>Mira (mouse)</item>
+        <item>Voltar</item>
+        <item>Home</item>
+        <item>Recentes</item>
+    </string-array>
+</resources>
