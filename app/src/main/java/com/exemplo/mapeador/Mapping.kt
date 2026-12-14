@@ -94,6 +94,13 @@ object Armazenamento {
         Motor.mapeamentos = p.atual().toList()
     }
 
+    fun lerSensibilidade(ctx: Context): Float =
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getFloat("sensibilidade", 1f)
+
+    fun salvarSensibilidade(ctx: Context, v: Float) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putFloat("sensibilidade", v).apply()
+    }
+
     private fun lerMapa(o: JSONObject) = Mapeamento(
         o.getString("origem"),
         Tipo.valueOf(o.getString("tipo")),

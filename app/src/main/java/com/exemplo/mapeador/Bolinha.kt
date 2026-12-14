@@ -19,12 +19,13 @@ import kotlin.math.abs
 
 /**
  * Bolinha flutuante sobre o jogo: arrastar para mover, tocar para abrir o menu
- * (perfil, editor visual, pausar e fechar).
+ * (perfil, mostrar controles, editor visual, pausar e fechar).
  */
 class Bolinha(private val servico: Service) {
 
     private val ctx: Context = servico
     private val wm: WindowManager = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val controles = Controles(ctx)
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.WRAP_CONTENT,
@@ -36,6 +37,7 @@ class Bolinha(private val servico: Service) {
     private var menu: LinearLayout? = null
     private var btnPausa: TextView? = null
     private var btnPerfil: TextView? = null
+    private var btnControles: TextView? = null
     private var toqueX = 0f
     private var toqueY = 0f
     private var paramX = 0
@@ -57,6 +59,7 @@ class Bolinha(private val servico: Service) {
 
         btnPerfil = botao("") { trocarPerfil() }
         btnPausa = botao("") { alternarPausa() }
+        btnControles = botao("") { alternarControles() }
         val menuLayout = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
@@ -69,6 +72,7 @@ class Bolinha(private val servico: Service) {
             layoutParams = LinearLayout.LayoutParams(dp(200), LinearLayout.LayoutParams.WRAP_CONTENT)
                 .apply { topMargin = dp(8) }
             addView(btnPerfil)
+            addView(btnControles)
             addView(botao("Editor visual") { abrirEditor() })
             addView(btnPausa)
             addView(botao("Fechar mapeador") { servico.stopSelf() })
@@ -93,6 +97,7 @@ class Bolinha(private val servico: Service) {
     }
 
     fun esconder() {
+        controles.esconder()
         val r = raiz ?: return
         try {
             wm.removeView(r)
@@ -103,6 +108,7 @@ class Bolinha(private val servico: Service) {
         menu = null
         btnPausa = null
         btnPerfil = null
+        btnControles = null
     }
 
     private fun tratarToque(ev: MotionEvent): Boolean {
@@ -137,6 +143,7 @@ class Bolinha(private val servico: Service) {
         val abrir = m.visibility != View.VISIBLE
         if (abrir) {
             atualizarRotulos()
+            controles.atualizar()
             // mantém o menu (200 dp) inteiro dentro da tela
             params.x = params.x.coerceIn(0, (larguraTela() - dp(200)).coerceAtLeast(0))
         }
@@ -144,9 +151,15 @@ class Bolinha(private val servico: Service) {
         atualizar()
     }
 
+    private fun alternarControles() {
+        if (controles.visivel) controles.esconder() else controles.mostrar()
+        atualizarRotulos()
+    }
+
     private fun atualizarRotulos() {
         btnPausa?.text = if (Motor.pausado) "Retomar mapeamento" else "Pausar mapeamento"
         btnPerfil?.text = "Perfil: ${Armazenamento.carregar(ctx).ativo}"
+        btnControles?.text = if (controles.visivel) "Ocultar controles" else "Mostrar controles"
     }
 
     private fun trocarPerfil() {
@@ -159,6 +172,7 @@ class Bolinha(private val servico: Service) {
         val proximo = nomes[(nomes.indexOf(p.ativo) + 1) % nomes.size]
         p.ativo = proximo
         Armazenamento.persistir(ctx, p)
+        controles.atualizar()
         atualizarRotulos()
         mensagem("Perfil: $proximo")
     }

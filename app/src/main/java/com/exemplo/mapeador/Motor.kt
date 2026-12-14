@@ -35,6 +35,10 @@ object Motor {
     @Volatile
     var mapeamentos: List<Mapeamento> = emptyList()
 
+    /** Multiplicador da sensibilidade da mira (ajustado pelo slider do app). */
+    @Volatile
+    var sensibilidade = 1f
+
     /** Pausado: o mapeamento fica desligado, mas o serviço e a bolinha continuam ativos. */
     @Volatile
     var pausado = false
@@ -238,9 +242,9 @@ object Motor {
     private fun moverMira(eixo: String, delta: Int) {
         if (!miraAtiva) return
         if (eixo == "REL_X") {
-            miraDx += delta * SENSIBILIDADE_MIRA
+            miraDx += delta * SENSIBILIDADE_MIRA * sensibilidade
         } else {
-            miraDy += delta * SENSIBILIDADE_MIRA
+            miraDy += delta * SENSIBILIDADE_MIRA * sensibilidade
         }
     }
 

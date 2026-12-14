@@ -75,6 +75,19 @@
             android:text="Abrir editor visual" />
 
         <TextView
+            android:id="@+id/txtSens"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="Sensibilidade da mira: 100%" />
+
+        <SeekBar
+            android:id="@+id/sbSens"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="275" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="16dp"
